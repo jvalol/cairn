@@ -387,14 +387,11 @@ impl Game for Cairn {
         // coming down and takes the camera with it.
         let want = self.run.levels() as f32 * tower::HALF.y * 0.9;
         self.looking += (want - self.looking) * 0.02;
-        camera.target = vec3(0.0, self.looking, 0.0);
-        camera.position = hand::eye(
-            camera.target,
-            self.camera_angle,
-            self.camera_up,
-            self.distance,
-        );
-        self.ears = Some((camera.position, camera.target - camera.position));
+        let watching = vec3(0.0, self.looking, 0.0);
+
+        camera.position = hand::eye(watching, self.camera_angle, self.camera_up, self.distance);
+        camera.look_at(watching);
+        self.ears = Some((camera.position, camera.aim()));
 
         let ray = camera.ray_through(self.cursor);
         self.pointing = Some(ray);
